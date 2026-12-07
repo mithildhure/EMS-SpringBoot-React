@@ -45,10 +45,11 @@ const VerifyResetOtp = () => {
 
   return (
     <>
-        <div className="container my-4 p-3 bg-light border shadow-sm rounded col-md-6">
+        <div className='form-page'>
+        <div className="form-panel">
             
             <h3 className='text-center mb-4'>
-                Verify Otp
+                Verify Reset Otp
             </h3>
 
             <AllertMessage type='success' message={errorMessage}/>
@@ -94,7 +95,7 @@ const VerifyResetOtp = () => {
 
             </form>
         </div>
-        
+        </div>
     </>
   )
 }

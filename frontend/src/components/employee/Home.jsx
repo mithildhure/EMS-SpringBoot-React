@@ -46,17 +46,18 @@ const Home = () => {
 
   return (
     <>
-        <div className="container-fluid my-4 px-4" >
+        <div className="dashboard-page" >
+            <div className="dashboard-panel" >
                         
-                        <div className="container text-center">
-                            <h3 className='text-center text-secondary'>Employee List</h3>
+                        <div className="dashboard">
+                            <h3 className='dashboard-title text-center'>Employee List</h3>
                         </div>
                         
                         <SearchAndLinks/>
 
-            <div className="table-responsive rounded">
-                <table className="table table-light table-hover table-sm align-middle table-bordered">
-                    <thead className='table-dark'>
+            <div className="table-responsive ">
+                <table className="table ems-table">
+                    <thead>
                         <tr>
                             <th scope="col">Id</th>
                             <th scope="col">First Name</th>
@@ -110,9 +111,7 @@ const Home = () => {
                                 {
                                     isAdmin && (
 
-                                        <td>
-                                    <div
-                                        className="container d-flex justify-content-center align-items-center">
+                                        <td className='ems-actions'>
                                         
                                                 <NavLink className="btn btn-outline-warning btn-sm m-1"
                                                 to={`/emp/update/${emp.empId}`}
@@ -128,9 +127,7 @@ const Home = () => {
                                                         onClick={() => setEmpIdToDelete(emp.empId)}
                                                         >
                                                 Delete
-                                                </button>
-
-                                    </div>    
+                                                </button>  
                                 </td>   
 
                                     )
@@ -187,6 +184,7 @@ const Home = () => {
                 </div>
             </div>
         </div>
+    </div>
         
     </>
   )

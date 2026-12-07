@@ -36,8 +36,8 @@ const ResetPassword = () => {
 
   return (
     <>
-        
-        <div className="container my-4 p-3 bg-light border shadow-sm rounded col-md-6">
+      <div className='form-page'>  
+        <div className="form-panel">
             
             <h3 className='text-center mb-4'>
                 Reset Password
@@ -67,6 +67,7 @@ const ResetPassword = () => {
                     Update Password
                 </button>
             </form>
+        </div>
         </div>
     </>
   )

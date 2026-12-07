@@ -25,7 +25,7 @@ const SearchAndLinks = () => {
                                             
                                             <form className='d-flex gap-2 m-0' role='search' onSubmit={handleSearch}>
                                                 <input  className='form-control' type="search" value={keyword} onChange={(e) => {setKeyword(e.target.value)}} placeholder='Search' style={{maxWidth : '200px'}} />
-                                                    <button type='submit' className='btn btn-outline-info '>
+                                                    <button type='submit' className='btn btn-outline-dark'>
                                                         Search
                                                     </button>
             

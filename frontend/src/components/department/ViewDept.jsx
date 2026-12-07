@@ -1,4 +1,3 @@
-import axios from 'axios';
 import Api from '../auth/Api';
 import { useEffect, useRef, useState } from 'react'
 import { NavLink } from 'react-router-dom';
@@ -54,14 +53,13 @@ const ViewDept = () => {
     <>
     
     <div
-      className="container text-center my-3 p-2">
+      className="dashboard-page">
       
-        <div className="container my-4">
-          <h3 className='text-center text-secondary mb-3'>Department List</h3>
-        </div>
-
+        <div className="dashboard-panel dashboard-panel--compact">
+          <h4 className='dashboard-title text-center mb-4'>Department List</h4>
+        
         <div className='col-md-7 col-lg-6 mx-auto'>
-        <div className="d-flex justify-content-end align-items-center mb-2" >
+        <div className="d-flex justify-content-end align-items-center mb-3" >
 
                     {
                       isAdmin && (
@@ -69,14 +67,14 @@ const ViewDept = () => {
                         )
                     }
 
-                            <NavLink className="btn btn-outline-primary" to='/' role='button'>
+                            <NavLink className="btn btn-outline-primary " to='/' role='button'>
                               Employees
                             </NavLink>
                             
           </div>
 
             <div className="table-responsive rounded shadow-sm" >
-              <table className="table table-hover table-bordered align-middle mb-0 ">
+              <table className="table ems-table ems-table--compact">
                 <thead className='table-dark '>
                 <tr>
                 <th scope="col">Id</th>
@@ -108,14 +106,14 @@ const ViewDept = () => {
                                         className="container d-flex justify-content-center gap-2">
 
                                                 <button 
-                                                    className="btn btn-outline-warning btn-sm m-1" 
+                                                    className="btn btn-outline-warning m-1" 
                                                     data-bs-toggle="modal"
                                                     data-bs-target="#updateModalId"
                                                     onClick={() => setSelectedDept({deptId : dep.deptId, deptName : dep.deptName})}>
                                                     Update
                                                 </button>
 
-                                                <button className='btn btn-outline-danger btn-sm m-1' 
+                                                <button className='btn btn-outline-danger m-1' 
                                                 data-bs-toggle="modal"
                                                 data-bs-target="#deleteConfirmModal"
                                                 onClick={() => setDeptIdToDelete(dep.deptId)}
@@ -135,6 +133,7 @@ const ViewDept = () => {
               }
             </tbody>
           </table>
+          </div>
         </div>
 
         </div>
@@ -186,7 +185,7 @@ const ViewDept = () => {
             </div>
           </div>
         </div>
-        
+
     </>
   )
 }

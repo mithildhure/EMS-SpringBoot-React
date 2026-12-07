@@ -27,8 +27,8 @@ const ForgotPassword = () => {
 
   return (
     <>
-
-        <div className="container my-4 p-3 bg-light border shadow-sm rounded col-md-6" >
+        <div className="form-page" >
+        <div className="form-panel" >
             
             <h3 className='text-center mt-4 mb-4'>
                 Forgot Password
@@ -65,7 +65,7 @@ const ForgotPassword = () => {
                               
             </form>
         </div>
-
+        </div>
     </>
   )
 }

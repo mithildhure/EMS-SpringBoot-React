@@ -47,8 +47,9 @@ const VerifyOtp = () => {
   return (
     <>
 
-    <div className="container my-5 p-2 text-center bg-light border shadow-sm rounded col-4">
-        <h4 className='text-center my-2 p-3'>Verifcation Otp</h4>
+    <div className='form-page'>
+    <div className="form-panel">
+        <h4 className='text-center my-2 p-3'>Verify Otp</h4>
 
         <AllertMessage type="success" message={successMessage} />       
 
@@ -93,6 +94,7 @@ const VerifyOtp = () => {
 
     </div>
     
+    </div>
 
     </>
   )
