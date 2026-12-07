@@ -1,29 +1,134 @@
-:root{
 
-    --ems-primary:#2563eb;
+:root {
+    --ems-primary: #2563eb;
+    --ems-primary-hover: #1d4ed8;
 
-    --ems-primary-hover:#1d4ed8;
+    --ems-background: #f8fafc;
+    --ems-surface: #ffffff;
 
-    --ems-accent:#0f172a;
+    --ems-border: #e2e8f0;
 
-    --ems-background:#f8fafc;
+    --ems-text: #334155;
+    --ems-heading: #0f172a;
+    --ems-muted: #64748b;
 
-    --ems-card:#ffffff;
+    --ems-radius: 10px;
 
-    --ems-border:#e2e8f0;
-
-    --ems-text:#334155;
-
-    --ems-muted:#64748b;
+    --ems-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
 }
 
-body{
+* {
+    box-sizing: border-box;
+}
 
-    background-color:var(--ems-background);
+body {
+    margin: 0;
+    background-color: var(--ems-background);
+    color: var(--ems-text);
+    font-family: 'Inter', sans-serif;
+}
 
-    color:var(--ems-text);
+button, input, select, textarea {
+    font-family: inherit;
+}
 
-    font-family:
-        "Inter",
-        sans-serif;
+.btn-success {
+    background-color: var(--ems-primary);
+    border-color: var(--ems-primary);
+}
+
+.btn-success:hover {
+    background-color: var(--ems-primary-hover);
+    border-color: var(--ems-primary-hover);
+}
+
+.form-control {
+    border-color: var(--ems-border);
+    border-radius: 8px;
+}
+
+.form-control:focus {
+    border-color: var(--ems-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+a {
+    color: var(--ems-primary);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--ems-primary-hover);
+}
+
+/* navbar */
+
+
+/* EMS NAVBAR */
+
+.ems-navbar {
+    position: relative;
+    z-index: 1000;
+    height: 64px;
+    width: 100%;
+
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.035);
+}
+
+.ems-navbar-container {
+    max-width: 1400px;
+    height: 100%;
+    margin: auto;
+    padding: 0 32px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.ems-logo {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: #0f172a;
+    text-decoration: none;
+}
+
+.ems-logo span {
+    color: #2563eb;
+}
+
+.ems-logo:hover {
+    color: #0f172a;
+}
+
+.ems-logout-btn {
+    background: #ffffff;
+    color: #475569;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+
+    padding: 8px 17px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: 0.2s;
+    cursor: pointer;
+}
+
+.ems-logout-btn:hover {
+    background: #fef2f2;
+    color: #dc2626;
+    border-color: #fecaca;
+}
+
+@media(max-width: 576px) {
+    .ems-navbar-container {
+        padding: 0 18px;
+    }
 }

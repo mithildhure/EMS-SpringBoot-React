@@ -71,17 +71,14 @@ const VerifyOtp = () => {
                 />
                 <label htmlFor="otpCode">Verification Code</label>
             </div>
+            <div className="container d-flex justify-content-between mb-2">
             <button
                 type="submit"
-                className="btn btn-outline-success"
+                className="btn btn-outline-success btn-sm"
             >
                 Submit
             </button>
-        </form>
 
-        <div
-            className="container d-flex flex-row-reverse ms my-3"
-        >
             <button
                 type="button"
                 className="btn btn-outline-warning btn-sm"
@@ -90,6 +87,7 @@ const VerifyOtp = () => {
                 Resend Otp
             </button>
         </div>
+        </form>
 
         <AllertMessage type="danger" message={errorMessage} />
 

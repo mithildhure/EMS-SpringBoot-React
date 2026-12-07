@@ -1,107 +1,162 @@
-import axios from 'axios';
-import { useState } from 'react';
-import { NavLink, useNavigate } from 'react-router-dom';
-import Loader from '../common/Loader';
+
+import axios from 'axios'
+import { useState } from 'react'
+import { NavLink, useNavigate } from 'react-router-dom'
+import Loader from '../common/Loader'
 
 const Register = () => {
 
-    const [user, setUser] = useState({username:'',email:'',password:''});
-    const [errorM, setErrorM] = useState('');
-    const navigate = useNavigate();
-    const [loading, setLoading] = useState(false);
+    const [user, setUser] = useState({
+        username: '',
+        email: '',
+        password: ''
+    })
+
+    const [errorM, setErrorM] = useState('')
+    const navigate = useNavigate()
+    const [loading, setLoading] = useState(false)
 
     const handleChange = (e) => {
-        const {name, value} = e.target;
-        setUser({...user,
-           [name] : value 
-        });
+        const { name, value } = e.target
+
+        setUser({
+            ...user,
+            [name]: value
+        })
     }
 
     const handleSubmit = async (e) => {
-        e.preventDefault();
-        setLoading(true);
-        await axios.post('http://localhost:8080/auth/register',user).then((result) => {
-            setLoading(false);
-            navigate("/verify-otp",{
-                state : {email : user.email}
-            });
-        }).catch((err) => {
-            setLoading(false);
-            setErrorM(err.response?.data || "Something went wrong!");
-            console.log(err);
-        });
+        e.preventDefault()
+
+        setLoading(true)
+        setErrorM('')
+
+        try {
+            await axios.post(
+                'http://localhost:8080/auth/register',
+                user
+            )
+
+            navigate("/verify-otp", {
+                state: {
+                    email: user.email
+                }
+            })
+
+        } catch (err) {
+            setErrorM(err.response?.data || "Something went wrong!")
+            console.log(err)
+
+        } finally {
+            setLoading(false)
+        }
     }
 
-  return (
-    <>
-    
-        <div
-            className="container my-4 p-3 bg-light rounded col-5 text-center shadow-sm border">
-            
-            <h3 className='text-center p-3 my-3'> Register </h3>    
+    return (
+        <div className="auth-page">
 
-            <form onSubmit={handleSubmit} >
+            <div className="auth-card">
 
-                {loading && (<Loader/>)}
+                <div className="auth-header">
 
-                <div className="form-floating mb-3">
-                    <input
-                        type="text"
-                        className="form-control"
-                        name="username"
-                        id="fname"
-                        onChange={handleChange}
-                        required
-                    />
-                    <label htmlFor="fname">Username</label>
+                    <span className="auth-brand">EMS</span>
+
+                    <h3 className="auth-title">
+                        Create Account
+                    </h3>
+
+                    <p className="auth-subtitle">
+                        Register to get started with your EMS workspace
+                    </p>
+
                 </div>
 
-                <div className="form-floating mb-3">
-                    <input
-                        type="email"
-                        className="form-control"
-                        name="email"
-                        id="femail"
-                        onChange={handleChange}
-                        required
-                    />
-                    <label htmlFor="femail">Email</label>
-                </div>
+                {loading && <Loader />}
 
-                <div className="form-floating mb-3">
-                    <input
-                        type="password"
-                        className="form-control"
-                        name="password"
-                        id="fpass"
-                        onChange={handleChange}
-                        required
-                    />
-                    <label htmlFor="fpass">Password</label>
-                </div>
+                <form onSubmit={handleSubmit}>
 
-                {
-                errorM && (
-                    <div className='alert alert-danger text-center' role='alert'>
-                        {errorM}
+                    <div className="form-floating mb-3">
+                        <input
+                            type="text"
+                            className="form-control"
+                            name="username"
+                            id="fname"
+                            placeholder="Username"
+                            value={user.username}
+                            onChange={handleChange}
+                            required
+                        />
+
+                        <label htmlFor="fname">
+                            Username
+                        </label>
                     </div>
-                )
-            }
-                
-                <button
-                    type="submit"
-                    className="btn btn-outline-success"
-                >
-                    Register
-                </button>
-            </form>
 
-            <h5 className='text-center p-2 my-2' >Already Registered ? <NavLink to='/login'>Login</NavLink> </h5>
+                    <div className="form-floating mb-3">
+                        <input
+                            type="email"
+                            className="form-control"
+                            name="email"
+                            id="femail"
+                            placeholder="Email"
+                            value={user.email}
+                            onChange={handleChange}
+                            required
+                        />
+
+                        <label htmlFor="femail">
+                            Email Address
+                        </label>
+                    </div>
+
+                    <div className="form-floating mb-3">
+                        <input
+                            type="password"
+                            className="form-control"
+                            name="password"
+                            id="fpass"
+                            placeholder="Password"
+                            value={user.password}
+                            onChange={handleChange}
+                            required
+                        />
+
+                        <label htmlFor="fpass">
+                            Password
+                        </label>
+                    </div>
+
+                    {errorM && (
+                        <div
+                            className="alert alert-danger"
+                            role="alert"
+                        >
+                            {errorM}
+                        </div>
+                    )}
+
+                    <button
+                        type="submit"
+                        className="btn btn-primary auth-submit"
+                        disabled={loading}
+                    >
+                        {loading ? 'Creating Account...' : 'Create Account'}
+                    </button>
+
+                </form>
+
+                <div className="auth-footer">
+                    Already have an account?
+                    {' '}
+                    <NavLink to="/login">
+                        Sign In
+                    </NavLink>
+                </div>
+
+            </div>
 
         </div>
-
-    </>
-  )
+    )
 }
 
 export default Register
