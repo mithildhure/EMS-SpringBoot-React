@@ -1,0 +1,29 @@
+:root{
+
+    --ems-primary:#2563eb;
+
+    --ems-primary-hover:#1d4ed8;
+
+    --ems-accent:#0f172a;
+
+    --ems-background:#f8fafc;
+
+    --ems-card:#ffffff;
+
+    --ems-border:#e2e8f0;
+
+    --ems-text:#334155;
+
+    --ems-muted:#64748b;
+}
+
+body{
+
+    background-color:var(--ems-background);
+
+    color:var(--ems-text);
+
+    font-family:
+        "Inter",
+        sans-serif;
+}
