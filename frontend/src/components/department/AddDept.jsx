@@ -1,5 +1,6 @@
 import Api from '../auth/Api'
 import { useRef, useState } from 'react'
+import { createPortal } from 'react-dom';
 
 const AddDept = ({onDeptAdd}) => {
 
@@ -28,7 +29,6 @@ const AddDept = ({onDeptAdd}) => {
 
   return (
     <>
-
         <button
             type="button"
             className="btn btn-outline-success mx-2"
@@ -37,78 +37,76 @@ const AddDept = ({onDeptAdd}) => {
         >
             + Add Dept
         </button>
-        
-        
-        <div
-            className="modal fade"
-            id="modalId"
-            tabIndex="-1"
-            aria-labelledby="modalTitleId"
-            aria-hidden="true"
-        >
-            <div className="modal-dialog modal-dialog-centered">
-                <div className="modal-content text-start">
 
-                    <div className="modal-header">
-                        <h5 className="modal-title" id="modalTitleId">
-                            Add New Department
-                        </h5>
-                        <button
-                            type="button"
-                            className="btn-close"
-                            data-bs-dismiss="modal"
-                            aria-label="Close"
-                            ref={closeButtonRef}
-                        ></button>
-                    </div>
+        {createPortal(
+            <div
+                className="modal fade"
+                id="modalId"
+                tabIndex="-1"
+                aria-labelledby="modalTitleId"
+                aria-hidden="true"
+            >
+                <div className="modal-dialog modal-dialog-centered">
+                    <div className="modal-content text-start">
 
-                    <form onSubmit={handleSubmit}>
-
-                    <div className="modal-body">
-
-                        {
-                            errorMessage && (
-                                <div className='alert alert-danger d-flex align-items-center py-2 mb-3 small' role='alert'>
-                                    <i className='bi bi-exclamation-triangle-fill me-2'></i>
-                                    {errorMessage}
-                                </div>
-                            )
-                        }
-
-                        <div className="form-floating mb-3">
-                            <input
-                                type="text"
-                                className="form-control"
-                                name="formId1"
-                                id="deptNameInput"
-                                placeholder=""
-                                value={deptName}
-                                onChange={(e) => setDeptName(e.target.value)}
-                                required
+                        <div className="modal-header">
+                            <h5 className="modal-title" id="modalTitleId">
+                                Add New Department
+                            </h5>
+                            <button
+                                type="button"
+                                className="btn-close"
+                                data-bs-dismiss="modal"
+                                aria-label="Close"
+                                ref={closeButtonRef}
                             />
-                            <label htmlFor="formId1">Department Name</label>
                         </div>
 
+                        <form onSubmit={handleSubmit}>
+                            <div className="modal-body">
+                                {errorMessage && (
+                                    <div className="alert alert-danger">
+                                        {errorMessage}
+                                    </div>
+                                )}
+
+                                <div className="form-floating mb-3">
+                                    <input
+                                        type="text"
+                                        className="form-control"
+                                        id="deptNameInput"
+                                        placeholder="Department Name"
+                                        value={deptName}
+                                        onChange={(e) => setDeptName(e.target.value)}
+                                        required
+                                    />
+                                    <label htmlFor="deptNameInput">
+                                        Department Name
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div className="modal-footer">
+                                <button
+                                    type="button"
+                                    className="btn btn-secondary"
+                                    data-bs-dismiss="modal"
+                                >
+                                    Cancel
+                                </button>
+                                <button type="submit" className="btn btn-success">
+                                    Add
+                                </button>
+                            </div>
+                        </form>
+
                     </div>
-
-                    <div className="modal-footer">
-                        <button
-                            type="button"
-                            className="btn btn-secondary"
-                            data-bs-dismiss="modal">
-                            Cancel
-                        </button>
-                        <button type="submit" className="btn btn-success">Add</button>
-                    </div>
-
-                    </form>
-
                 </div>
-            </div>
-        </div>        
-
+            </div>,
+            document.body
+        )}
     </>
-  )
+);
 }
 
 export default AddDept

@@ -1,4 +1,3 @@
-
 import React, { useRef } from 'react';
 
 const OtpInput = ({ value, onChange }) => {
@@ -23,18 +22,9 @@ const OtpInput = ({ value, onChange }) => {
         }
     };
 
-    const handlePaste = (e) => {
+    const preventClipboard = (e) => {
         e.preventDefault();
-
-        const pasted = e.clipboardData
-            .getData('text')
-            .replace(/\D/g, '')
-            .slice(0, 6);
-
-        onChange(pasted);
-
-        inputs.current[Math.min(pasted.length, 5)]?.focus();
-    };
+    }
 
     return (
         <div className="otp-input-container">
@@ -44,12 +34,15 @@ const OtpInput = ({ value, onChange }) => {
                     ref={(el) => inputs.current[index] = el}
                     type="text"
                     inputMode="numeric"
-                    autoComplete={index === 0 ? "one-time-code" : "off"}
+                    autoComplete="off"
                     maxLength={1}
                     value={value[index] || ''}
                     onChange={(e) => handleChange(e, index)}
                     onKeyDown={(e) => handleKeyDown(e, index)}
-                    onPaste={handlePaste}
+                    onPaste={preventClipboard}
+                    onCopy={preventClipboard}
+                    onCut={preventClipboard}
+                    onDrop={preventClipboard}
                     className="otp-input"
                     aria-label={`OTP digit ${index + 1}`}
                 />
