@@ -609,3 +609,39 @@
         padding: 25px 20px;
     }
 }
+
+.otp-input-container {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.otp-input {
+    width: 48px;
+    height: 54px;
+    text-align: center;
+    font-size: 22px;
+    font-weight: 700;
+    color: #3730a3;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.otp-input:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+@media (max-width: 400px) {
+    .otp-input-container {
+        gap: 6px;
+    }
+
+    .otp-input {
+        width: 42px;
+        height: 48px;
+    }
+}

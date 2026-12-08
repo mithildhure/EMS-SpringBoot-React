@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import Api from '../auth/Api';
 import Loader from '../common/Loader';
 import AllertMessage from '../common/AllertMessage';
+import OtpInput from './OtpInput';
 
 const VerifyResetOtp = () => {
     const navigate = useNavigate();
@@ -66,23 +67,11 @@ const VerifyResetOtp = () => {
 
                 {loading && (<Loader/>)}
 
-                <div className="form-floating mb-3">
-                    <input
-                        type="text"
-                        className="form-control"
-                        value={otpCode}
-                        onChange={(e) => {
-                            setOtpCode(e.target.value)
-                        }}
-                        id="formId1"
-                        required
-                    />
-                    <label htmlFor="formId1">Otp Code</label>
-                </div>
+                <OtpInput value={otpCode} onChange={setOtpCode} />
 
                 <div className="container d-flex justify-content-between ms my-3">
                     
-                    <button type='submit' className='btn btn-outline-success btn-sm mt-3'>
+                    <button type='submit' className='btn btn-outline-success btn-sm mt-3' disabled={otpCode.length !== 6 || loading}>
                         Verify Otp
                     </button>
 
