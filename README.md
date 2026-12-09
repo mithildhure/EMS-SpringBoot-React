@@ -1,4 +1,4 @@
-# Employee Management System (EMS) v1.1
+# Employee Management System (EMS) v1.3
 
 **Employee Management System(EMS)** is a full-stack web application built using **Spring Boot** and **React** that provides secure employee and department management.
 
@@ -192,11 +192,11 @@ DELETE  /dept/delete/{id}
 ## Future Enhancements
 
 * MySQL Migration v1.1 (Done)
-* Custom Exception Handling v1.2
-* Refresh Tokens v1.3
-* OAuth2 Login (Google) v1.4
-* Responsive Dashboard v1.5
-* Custom Theme v1.6
+* Responsive Dashboard v1.2 (Done)
+* Custom Theme v1.3 (Done)
+* Custom Exception Handling v1.4
+* Refresh Tokens v1.5
+* OAuth2 Login (Google) v1.6
 * Profile Management v1.7
 
 # Author
